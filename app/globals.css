@@ -542,6 +542,60 @@ main {
   animation: hero-drift 16s ease-in-out infinite alternate;
 }
 
+.hero-birds {
+  animation: hero-birds-float 5.5s ease-in-out infinite;
+}
+
+.hero-sun-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-sun-breathe 8s ease-in-out infinite;
+}
+
+.hero-wave {
+  animation: hero-swell 9s ease-in-out infinite alternate;
+}
+
+.hero-wave-back {
+  animation-duration: 14s;
+  animation-delay: -3s;
+}
+
+.hero-wave-mid {
+  animation-duration: 11s;
+  animation-delay: -6s;
+}
+
+.hero-wave-front {
+  animation-duration: 8.5s;
+  animation-delay: -1.5s;
+}
+
+.hero-wave-deep {
+  animation-duration: 6.5s;
+  animation-delay: -4s;
+}
+
+.hero-glints line {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-glint 3.6s ease-in-out infinite;
+}
+
+.hero-glints line:nth-child(2) {
+  animation-duration: 4.4s;
+  animation-delay: -1.3s;
+}
+
+.hero-glints line:nth-child(3) {
+  animation-duration: 3s;
+  animation-delay: -2.2s;
+}
+
+.hero-wake {
+  animation: hero-wake-flow 2.6s linear infinite;
+}
+
 @keyframes hero-bob {
   0%,
   100% {
@@ -561,9 +615,63 @@ main {
   }
 }
 
+@keyframes hero-birds-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -4px);
+  }
+}
+
+@keyframes hero-sun-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes hero-swell {
+  from {
+    transform: translate(-12px, 2px);
+  }
+  to {
+    transform: translate(12px, -2px);
+  }
+}
+
+@keyframes hero-glint {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.12);
+  }
+}
+
+@keyframes hero-wake-flow {
+  to {
+    stroke-dashoffset: 34;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-boat,
-  .hero-clouds {
+  .hero-clouds,
+  .hero-birds,
+  .hero-sun-halo,
+  .hero-wave,
+  .hero-glints line,
+  .hero-wake {
     animation: none;
   }
 }

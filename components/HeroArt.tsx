@@ -41,7 +41,13 @@ export function HeroArt() {
       <rect width="560" height="620" fill="url(#hero-sky)" />
 
       {/* Sun */}
-      <circle cx="404" cy="156" r="132" fill="url(#hero-sun-glow)" />
+      <circle
+        className="hero-sun-halo"
+        cx="404"
+        cy="156"
+        r="132"
+        fill="url(#hero-sun-glow)"
+      />
       <circle cx="404" cy="156" r="62" fill="#f5c276" />
 
       {/* Clouds */}
@@ -54,6 +60,7 @@ export function HeroArt() {
 
       {/* Birds */}
       <g
+        className="hero-birds"
         fill="none"
         stroke="#2b6f8f"
         strokeWidth="3"
@@ -67,25 +74,35 @@ export function HeroArt() {
       {/* Sea */}
       <g>
         <path
+          className="hero-wave hero-wave-back"
           d="M-20 362 C 86 330, 168 394, 260 362 S 434 330, 580 366 V640 H-20 Z"
           fill="url(#hero-sea-back)"
         />
         <path
+          className="hero-wave hero-wave-mid"
           d="M-20 406 C 78 374, 170 434, 272 404 S 452 374, 580 410 V640 H-20 Z"
           fill="url(#hero-sea-mid)"
         />
         <path
+          className="hero-wave hero-wave-front"
           d="M-20 464 C 98 432, 190 494, 302 460 S 474 430, 580 466 V640 H-20 Z"
           fill="url(#hero-sea-front)"
         />
         <path
+          className="hero-wave hero-wave-deep"
           d="M-20 534 C 116 502, 232 556, 344 526 S 494 502, 580 532 V640 H-20 Z"
           fill="#052f47"
         />
       </g>
 
       {/* Sun reflection */}
-      <g stroke="#ffe2b0" strokeWidth="5" strokeLinecap="round" opacity="0.7">
+      <g
+        className="hero-glints"
+        stroke="#ffe2b0"
+        strokeWidth="5"
+        strokeLinecap="round"
+        opacity="0.75"
+      >
         <line x1="378" y1="398" x2="432" y2="398" />
         <line x1="390" y1="421" x2="420" y2="421" />
         <line x1="401" y1="442" x2="409" y2="442" />
@@ -93,6 +110,7 @@ export function HeroArt() {
 
       {/* Dotted wake */}
       <path
+        className="hero-wake"
         d="M42 522 C 92 506 132 522 190 506"
         fill="none"
         stroke="#bfe3f5"
