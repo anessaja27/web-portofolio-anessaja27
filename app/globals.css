@@ -83,6 +83,69 @@
   background: rgba(207, 235, 245, 0.08);
 }
 
+/* Tombol & kontrol yang memakai token aksen sebagai latar atau teks ikut
+   disesuaikan agar tetap kontras di mode gelap. */
+:root[data-theme="dark"] .skip-link {
+  background: var(--ocean);
+  color: #041e2d;
+}
+
+:root[data-theme="dark"] .btn-primary {
+  background: #0d6f9b;
+  color: #ffffff;
+  box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-theme="dark"] .btn-primary:hover {
+  background: #0e7fae;
+}
+
+:root[data-theme="dark"] .btn-ghost:hover {
+  background: rgba(207, 235, 245, 0.08);
+  color: var(--ocean);
+}
+
+:root[data-theme="dark"] .filter-btn:hover:not(:disabled) {
+  background: rgba(207, 235, 245, 0.08);
+  color: var(--ocean);
+}
+
+:root[data-theme="dark"] .filter-btn[aria-pressed="true"] {
+  background: var(--ocean);
+  color: #062a3e;
+}
+
+:root[data-theme="dark"] .about-card::before {
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(243, 185, 104, 0.34) 0%,
+    rgba(114, 195, 229, 0.18) 48%,
+    rgba(114, 195, 229, 0) 72%
+  );
+  opacity: 0.9;
+}
+
+:root[data-theme="dark"] .detail-top,
+:root[data-theme="dark"] .not-found {
+  background:
+    radial-gradient(90% 80% at 88% 0%, #173d50 0%, rgba(23, 61, 80, 0) 58%),
+    linear-gradient(180deg, #123244 0%, var(--paper) 100%);
+}
+
+:root[data-theme="dark"] .next-card {
+  border-color: var(--line);
+  background: linear-gradient(135deg, #153f55 0%, #102f41 100%);
+}
+
+:root[data-theme="dark"] .next-card:hover {
+  border-color: var(--line-strong);
+}
+
+:root[data-theme="dark"] .readme th {
+  background: #15384b;
+  color: var(--ink);
+}
+
 *,
 *::before,
 *::after {
@@ -329,7 +392,7 @@ main {
 
 .btn-light {
   background: #f5fbfe;
-  color: var(--ocean-deep);
+  color: #062a3e;
   box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.5);
 }
 
@@ -3241,3 +3304,4 @@ main {
   gap: 0.75rem;
   margin-top: 0.4rem;
 }
+
