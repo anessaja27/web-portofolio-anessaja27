@@ -23,7 +23,11 @@ export function ProjectCover({
 
   return (
     <svg
-      className={className ? `cover-art ${className}` : "cover-art"}
+      className={
+        className
+          ? `cover-art cover-art-${variant} ${className}`
+          : `cover-art cover-art-${variant}`
+      }
       viewBox="0 0 640 480"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
@@ -79,7 +83,7 @@ function DashboardCover({ uid }: { uid: SvgId }) {
       <rect x="78" y="90" width="500" height="324" rx="22" fill="#3b1a21" opacity="0.15" />
       <rect x="70" y="78" width="500" height="324" rx="20" fill="#fffbf7" />
 
-      <g clipPath={`url(#${clipId})`}>
+      <g className="cover-dashboard-screen" clipPath={`url(#${clipId})`}>
         {/* Sidebar */}
         <rect x="70" y="78" width="112" height="324" fill="#742835" />
         <circle cx="94" cy="108" r="12" fill="#f3c98f" />
@@ -131,7 +135,7 @@ function DashboardCover({ uid }: { uid: SvgId }) {
         {kpis.map((kpi, index) => {
           const x = 200 + index * 122;
           return (
-            <g key={kpi.label}>
+            <g key={kpi.label} className="cover-dashboard-kpi">
               <rect
                 x={x}
                 y="134"
@@ -175,17 +179,19 @@ function DashboardCover({ uid }: { uid: SvgId }) {
           <line x1="214" y1="294" x2="408" y2="294" />
           <line x1="214" y1="326" x2="408" y2="326" />
         </g>
-        {bars.map((bar) => (
-          <rect
-            key={bar.x}
-            x={bar.x}
-            y={350 - bar.h}
-            width="22"
-            height={bar.h}
-            rx="5"
-            fill={bar.fill}
-          />
-        ))}
+        <g className="cover-dashboard-bars">
+          {bars.map((bar) => (
+            <rect
+              key={bar.x}
+              x={bar.x}
+              y={350 - bar.h}
+              width="22"
+              height={bar.h}
+              rx="5"
+              fill={bar.fill}
+            />
+          ))}
+        </g>
         <line x1="214" y1="350" x2="408" y2="350" stroke="#e9d9cd" />
 
         {/* Recent orders */}
@@ -204,7 +210,7 @@ function DashboardCover({ uid }: { uid: SvgId }) {
         {[0, 1, 2, 3, 4].map((row) => {
           const y = 252 + row * 23;
           return (
-            <g key={row}>
+            <g key={row} className="cover-dashboard-order">
               <circle cx="455" cy={y + 6} r="5" fill="#f6e7dc" />
               <rect x="467" y={y} width="54" height="5" rx="2.5" fill="#e6d5ca" />
               <rect x="467" y={y + 10} width="32" height="4" rx="2" fill="#f0e4db" />
@@ -245,6 +251,7 @@ function WalletCover({ uid }: { uid: SvgId }) {
       <circle cx="568" cy="420" r="104" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.32" />
 
       {/* Floating cards */}
+      <g className="cover-wallet-send">
       <rect x="60" y="306" width="126" height="62" rx="16" fill="#0b2433" opacity="0.08" />
       <rect x="54" y="298" width="126" height="62" rx="16" fill="#ffffff" opacity="0.95" />
       <circle cx="80" cy="329" r="14" fill="#0b6a94" />
@@ -260,7 +267,9 @@ function WalletCover({ uid }: { uid: SvgId }) {
         Kirim saldo
       </text>
       <rect x="102" y="334" width="50" height="5" rx="2.5" fill="#d7e5ee" />
+      </g>
 
+      <g className="cover-wallet-topup">
       <rect x="462" y="120" width="128" height="62" rx="16" fill="#0b2433" opacity="0.08" />
       <rect x="456" y="112" width="128" height="62" rx="16" fill="#ffffff" opacity="0.95" />
       <circle cx="482" cy="143" r="14" fill="#f0ad55" />
@@ -269,9 +278,11 @@ function WalletCover({ uid }: { uid: SvgId }) {
         Top up
       </text>
       <rect x="504" y="148" width="44" height="5" rx="2.5" fill="#d7e5ee" />
+      </g>
 
       {/* Phone */}
-      <ellipse cx="320" cy="446" rx="92" ry="12" fill="#0b2433" opacity="0.18" />
+      <ellipse className="cover-wallet-shadow" cx="320" cy="446" rx="92" ry="12" fill="#0b2433" opacity="0.18" />
+      <g className="cover-wallet-phone">
       <rect x="220" y="62" width="200" height="356" rx="32" fill="#0b2433" />
       <rect x="228" y="70" width="184" height="340" rx="25" fill="#f4fafd" />
       <rect x="292" y="78" width="56" height="12" rx="6" fill="#0b2433" />
@@ -283,6 +294,7 @@ function WalletCover({ uid }: { uid: SvgId }) {
       <circle cx="386" cy="110" r="10" fill="#bfe3f5" />
 
       {/* Balance card */}
+      <g className="cover-wallet-balance">
       <rect x="240" y="130" width="160" height="74" rx="16" fill={`url(#${cardId})`} />
       <text x="254" y="150" fontSize="9" fill="#cfeaf7">
         Saldo
@@ -292,6 +304,7 @@ function WalletCover({ uid }: { uid: SvgId }) {
       </text>
       <circle cx="378" cy="148" r="9" fill="#ffffff" opacity="0.22" />
       <path d="M374 148h8M378 144v8" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
 
       {/* Quick actions */}
       <circle cx="268" cy="232" r="17" fill="#e2f2fa" />
@@ -340,6 +353,7 @@ function WalletCover({ uid }: { uid: SvgId }) {
         </g>
       ))}
       <rect x="296" y="400" width="48" height="4" rx="2" fill="#0b2433" opacity="0.3" />
+      </g>
     </>
   );
 }
@@ -368,7 +382,7 @@ function StoreCover({ uid }: { uid: SvgId }) {
       <rect x="72" y="82" width="512" height="340" rx="24" fill="#4a2315" opacity="0.14" />
       <rect x="64" y="70" width="512" height="340" rx="22" fill="#fffaf5" />
 
-      <g clipPath={`url(#${clipId})`}>
+      <g className="cover-store-screen" clipPath={`url(#${clipId})`}>
         {/* Top bar */}
         <circle cx="92" cy="93" r="11" fill="#742835" />
         <circle cx="92" cy="93" r="4" fill="#f3c98f" />
@@ -415,6 +429,7 @@ function StoreCover({ uid }: { uid: SvgId }) {
         </text>
 
         {/* Cupcake */}
+        <g className="cover-store-cupcake">
         <circle cx="298" cy="218" r="16" fill="#fbe9dc" />
         <circle cx="286" cy="224" r="11" fill="#fbe9dc" />
         <circle cx="310" cy="224" r="11" fill="#fbe9dc" />
@@ -426,6 +441,7 @@ function StoreCover({ uid }: { uid: SvgId }) {
           strokeWidth="2"
           strokeLinecap="round"
         />
+        </g>
 
         {/* Product cards */}
         {pastryIcons.map((icon, index) => {
@@ -433,7 +449,7 @@ function StoreCover({ uid }: { uid: SvgId }) {
           const cx = x + 52;
           const tint = ["#fbeedf", "#f9e3e3", "#fdf3e6", "#f6e7da"][index];
           return (
-            <g key={icon}>
+            <g key={icon} className="cover-store-product">
               <rect
                 x={x}
                 y="292"
@@ -490,15 +506,17 @@ function GameCover() {
   const plantCols = [324, 352, 380, 408, 436, 464, 492, 514];
 
   return (
-    <g shapeRendering="crispEdges">
+    <g className="cover-game-world" shapeRendering="crispEdges">
       <rect width="640" height="480" fill="#a9dbf0" />
 
       {/* Sun */}
-      <rect x="428" y="62" width="96" height="96" fill="#f7d27c" opacity="0.42" />
-      <rect x="448" y="80" width="56" height="56" fill="#f4c464" />
+      <g className="cover-game-sun">
+        <rect x="428" y="62" width="96" height="96" fill="#f7d27c" opacity="0.42" />
+        <rect x="448" y="80" width="56" height="56" fill="#f4c464" />
+      </g>
 
       {/* Clouds */}
-      <g fill="#ffffff" opacity="0.92">
+      <g className="cover-game-clouds" fill="#ffffff" opacity="0.92">
         <rect x="84" y="96" width="112" height="16" />
         <rect x="100" y="80" width="64" height="16" />
         <rect x="68" y="112" width="64" height="16" />
@@ -521,11 +539,13 @@ function GameCover() {
       <rect y="352" width="640" height="8" fill="#529873" />
 
       {/* Tree */}
+      <g className="cover-game-tree">
       <rect x="552" y="264" width="16" height="86" fill="#7a4a33" />
       <rect x="520" y="208" width="72" height="40" fill="#3f8a63" />
       <rect x="528" y="184" width="56" height="32" fill="#47956d" />
       <rect x="504" y="232" width="104" height="32" fill="#3a8260" />
       <rect x="536" y="192" width="24" height="16" fill="#57a67c" />
+      </g>
 
       {/* Farmhouse */}
       <rect x="96" y="240" width="104" height="76" fill="#f3e2c8" />
@@ -556,7 +576,7 @@ function GameCover() {
         <rect x="312" y="372" width="216" height="8" />
         <rect x="312" y="396" width="216" height="8" />
       </g>
-      <g>
+      <g className="cover-game-crops">
         {plantRows.flatMap((rowY) =>
           plantCols.map((colX) => (
             <g key={`${rowY}-${colX}`}>
@@ -635,47 +655,51 @@ function WheelCover() {
 
       {/* Wheel */}
       <circle cx="320" cy="246" r="150" fill="#0b2433" opacity="0.1" />
-      {wedges.map((wedge, index) => (
-        <path
-          key={index}
-          d={wedge.d}
-          fill={wedge.fill}
-          stroke="#ffffff"
-          strokeWidth="2"
-        />
-      ))}
+      <g className="cover-wheel-segments">
+        {wedges.map((wedge, index) => (
+          <path
+            key={index}
+            d={wedge.d}
+            fill={wedge.fill}
+            stroke="#ffffff"
+            strokeWidth="2"
+          />
+        ))}
+      </g>
       <circle cx="320" cy="238" r="146" fill="none" stroke="#ffffff" strokeWidth="8" />
       <circle cx="320" cy="238" r="36" fill="#ffffff" stroke="#d7ebf5" strokeWidth="5" />
       <circle cx="320" cy="238" r="11" fill="#0b2433" />
       <circle cx="320" cy="238" r="4" fill="#f0ad55" />
 
       {/* Pointer */}
-      <path d="M320 68 L342 104 L298 104 Z" fill="#0b2433" />
-      <circle cx="320" cy="76" r="4" fill="#f0ad55" />
+      <g className="cover-wheel-pointer">
+        <path d="M320 68 L342 104 L298 104 Z" fill="#0b2433" />
+        <circle cx="320" cy="76" r="4" fill="#f0ad55" />
+      </g>
 
       {/* Name chips */}
-      <g>
+      <g className="cover-wheel-chip cover-wheel-chip-one">
         <rect x="36" y="120" width="112" height="38" rx="12" fill="#0b2433" opacity="0.08" />
         <rect x="32" y="114" width="112" height="38" rx="12" fill="#ffffff" />
         <circle cx="51" cy="133" r="8" fill="#0f7fae" />
         <rect x="65" y="128" width="54" height="6" rx="3" fill="#d7e5ee" />
         <rect x="65" y="139" width="34" height="5" rx="2.5" fill="#e9f2f7" />
       </g>
-      <g>
+      <g className="cover-wheel-chip cover-wheel-chip-two">
         <rect x="44" y="344" width="102" height="34" rx="11" fill="#0b2433" opacity="0.08" />
         <rect x="40" y="338" width="102" height="34" rx="11" fill="#ffffff" />
         <circle cx="58" cy="355" r="7" fill="#f0ad55" />
         <rect x="72" y="351" width="48" height="5" rx="2.5" fill="#d7e5ee" />
         <rect x="72" y="361" width="28" height="4" rx="2" fill="#e9f2f7" />
       </g>
-      <g>
+      <g className="cover-wheel-chip cover-wheel-chip-three">
         <rect x="504" y="156" width="112" height="38" rx="12" fill="#0b2433" opacity="0.08" />
         <rect x="500" y="150" width="112" height="38" rx="12" fill="#ffffff" />
         <circle cx="519" cy="169" r="8" fill="#f0ad55" />
         <rect x="533" y="164" width="54" height="6" rx="3" fill="#d7e5ee" />
         <rect x="533" y="175" width="34" height="5" rx="2.5" fill="#e9f2f7" />
       </g>
-      <g>
+      <g className="cover-wheel-chip cover-wheel-chip-four">
         <rect x="504" y="354" width="96" height="34" rx="11" fill="#0b2433" opacity="0.08" />
         <rect x="500" y="348" width="96" height="34" rx="11" fill="#ffffff" />
         <circle cx="518" cy="365" r="7" fill="#0b6a94" />
@@ -738,9 +762,11 @@ function BalanceCover({ uid }: { uid: SvgId }) {
         strokeWidth="16"
         strokeLinecap="round"
       />
-      <line x1="320" y1="214" x2="355" y2="173" stroke="#0b2433" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="320" cy="214" r="8" fill="#0b2433" />
-      <circle cx="320" cy="214" r="3" fill="#f0ad55" />
+      <g className="cover-balance-needle">
+        <line x1="320" y1="214" x2="355" y2="173" stroke="#0b2433" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="320" cy="214" r="8" fill="#0b2433" />
+        <circle cx="320" cy="214" r="3" fill="#f0ad55" />
+      </g>
       <text x="320" y="256" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0b2433">
         Perkiraan BBI
       </text>
@@ -750,15 +776,15 @@ function BalanceCover({ uid }: { uid: SvgId }) {
         Tinggi badan
       </text>
       <rect x="192" y="302" width="256" height="8" rx="4" fill="#e4f0f7" />
-      <rect x="192" y="302" width="160" height="8" rx="4" fill="#0b6a94" />
-      <circle cx="352" cy="306" r="9" fill="#ffffff" stroke="#0b6a94" strokeWidth="3" />
+      <rect className="cover-balance-fill cover-balance-fill-one" x="192" y="302" width="160" height="8" rx="4" fill="#0b6a94" />
+      <circle className="cover-balance-thumb cover-balance-thumb-one" cx="352" cy="306" r="9" fill="#ffffff" stroke="#0b6a94" strokeWidth="3" />
 
       <text x="192" y="332" fontSize="9" fill="#4d6b7d">
         Berat badan
       </text>
       <rect x="192" y="342" width="256" height="8" rx="4" fill="#e4f0f7" />
-      <rect x="192" y="342" width="112" height="8" rx="4" fill="#0b6a94" />
-      <circle cx="304" cy="346" r="9" fill="#ffffff" stroke="#0b6a94" strokeWidth="3" />
+      <rect className="cover-balance-fill cover-balance-fill-two" x="192" y="342" width="112" height="8" rx="4" fill="#0b6a94" />
+      <circle className="cover-balance-thumb cover-balance-thumb-two" cx="304" cy="346" r="9" fill="#ffffff" stroke="#0b6a94" strokeWidth="3" />
 
       {/* Button */}
       <rect x="192" y="370" width="256" height="30" rx="15" fill="#0b6a94" />
@@ -834,7 +860,7 @@ function CashierCover({ uid }: { uid: SvgId }) {
         {orderItems.map((item, index) => {
           const y = 164 + index * 28;
           return (
-            <g key={item.name}>
+            <g key={item.name} className="cover-cashier-order">
               <text x="100" y={y} fontSize="9.5" fontWeight="600" fill="#33505f">
                 {item.name}
               </text>
@@ -876,6 +902,7 @@ function CashierCover({ uid }: { uid: SvgId }) {
         </text>
 
         {/* Receipt */}
+        <g className="cover-cashier-receipt">
         <rect x="372" y="128" width="178" height="272" rx="14" fill="#0b2433" opacity="0.08" />
         <rect
           x="366"
@@ -950,6 +977,7 @@ function CashierCover({ uid }: { uid: SvgId }) {
         <text x="455" y="372" textAnchor="middle" fontSize="8" fill="#7c939f">
           Terima kasih
         </text>
+        </g>
       </g>
     </>
   );

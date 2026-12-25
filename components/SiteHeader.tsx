@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const NAV_LINKS = [
   { href: "/#karya", label: "Karya" },
@@ -11,9 +11,70 @@ const NAV_LINKS = [
   { href: "/#kontak", label: "Kontak" },
 ];
 
+const THEME_EVENT = "portfolio-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  return () => window.removeEventListener(THEME_EVENT, callback);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.dataset.theme === "dark";
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const darkMode = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const nextTheme = savedTheme === "dark" || (!savedTheme && prefersDark)
+      ? "dark"
+      : "light";
+
+    if (document.documentElement.dataset.theme !== nextTheme) {
+      document.documentElement.dataset.theme = nextTheme;
+      window.dispatchEvent(new Event(THEME_EVENT));
+    }
+  }, []);
+
+  function toggleTheme() {
+    const nextTheme = darkMode ? "light" : "dark";
+    const changeTheme = () => {
+      document.documentElement.dataset.theme = nextTheme;
+      window.localStorage.setItem("portfolio-theme", nextTheme);
+      window.dispatchEvent(new Event(THEME_EVENT));
+    };
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const documentWithTransition = document as Document & {
+      startViewTransition?: (update: () => void) => unknown;
+    };
+    const hasViewTransition =
+      typeof documentWithTransition.startViewTransition === "function";
+
+    if (hasViewTransition && !reducedMotion) {
+      documentWithTransition.startViewTransition(changeTheme);
+    } else {
+      document.documentElement.classList.add("theme-is-changing");
+      changeTheme();
+      window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-is-changing");
+      }, 280);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -58,6 +119,19 @@ export function SiteHeader() {
             );
           })}
         </nav>
+
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={darkMode ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+          aria-pressed={darkMode}
+          onClick={toggleTheme}
+        >
+          <span className="theme-toggle-icon" aria-hidden="true">
+            {darkMode ? "☼" : "☾"}
+          </span>
+          <span className="theme-toggle-label">{darkMode ? "Terang" : "Gelap"}</span>
+        </button>
 
         <button
           type="button"

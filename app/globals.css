@@ -27,6 +27,62 @@
   --max-width: 1280px;
 }
 
+/* Mode gelap mempertahankan biru laut dan aksen matahari; ia hanya mengubah
+   kertas, permukaan, dan kontras teks agar identitas visual tetap terasa. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #081b27;
+  --paper-2: #0d2939;
+  --surface: #102f41;
+  --ink: #e8f4f8;
+  --ink-2: #bfd9e4;
+  --ink-3: #8eafbf;
+  --ocean: #72c3e5;
+  --ocean-2: #9bd8f2;
+  --ocean-deep: #d9f1fa;
+  --ocean-deeper: #e9f7fb;
+  --sky: #4d98bb;
+  --sky-2: #234b61;
+  --sky-3: #15384b;
+  --sun: #f3b968;
+  --sun-2: #f8dcae;
+  --line: rgba(207, 235, 245, 0.14);
+  --line-strong: rgba(207, 235, 245, 0.28);
+  --shadow-soft: 0 24px 60px -34px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme="dark"] .hero {
+  background:
+    radial-gradient(110% 80% at 88% 0%, #173d50 0%, rgba(23, 61, 80, 0) 58%),
+    linear-gradient(180deg, #123244 0%, var(--paper) 72%);
+}
+
+:root[data-theme="dark"] .hero-art-card {
+  background: linear-gradient(180deg, #28566d 0%, #173c50 100%);
+}
+
+:root[data-theme="dark"] .github-section {
+  background: linear-gradient(180deg, #102f41 0%, #0d2939 100%);
+}
+
+:root[data-theme="dark"] .page-head {
+  background:
+    radial-gradient(90% 80% at 90% 0%, #173d50 0%, rgba(23, 61, 80, 0) 58%),
+    linear-gradient(180deg, #123244 0%, var(--paper) 100%);
+}
+
+:root[data-theme="dark"] .tool-row.is-active {
+  background: rgba(207, 235, 245, 0.08);
+}
+
+:root[data-theme="dark"] .update-item {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .update-row:hover {
+  background: rgba(207, 235, 245, 0.08);
+}
+
 *,
 *::before,
 *::after {
@@ -90,6 +146,45 @@ button {
   outline: 3px solid var(--ocean);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Perpindahan tema memakai cross-fade native bila tersedia, dengan fallback
+   transisi warna untuk browser yang belum mendukung View Transition API. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: ease-in-out;
+}
+
+html.theme-is-changing,
+html.theme-is-changing body,
+html.theme-is-changing .site-header,
+html.theme-is-changing .mobile-nav,
+html.theme-is-changing .hero,
+html.theme-is-changing .works-section,
+html.theme-is-changing .index-section,
+html.theme-is-changing .tools-section,
+html.theme-is-changing .about-section,
+html.theme-is-changing .github-section,
+html.theme-is-changing .page-head,
+html.theme-is-changing .explorer {
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+html.theme-is-changing .theme-toggle-icon {
+  transition: transform 260ms ease;
+  transform: rotate(180deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,10 +375,50 @@ main {
   position: sticky;
   top: 0;
   z-index: 60;
-  border-bottom: 1px solid rgba(11, 36, 51, 0.07);
-  background: rgba(243, 248, 251, 0.86);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
   backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 40px;
+  padding: 0.35rem 0.68rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--ocean);
+  background: var(--sky-3);
+  color: var(--ocean);
+}
+
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle-icon {
+  display: grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  color: var(--sun);
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .header-inner {
@@ -453,6 +588,14 @@ main {
   .nav-toggle {
     display: inline-flex;
   }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  .nav-toggle + .theme-toggle {
+    margin-left: 0;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -482,6 +625,17 @@ main {
   );
   opacity: 0;
   pointer-events: none;
+}
+
+:root[data-theme="dark"] .hero-dive-wash {
+  background: linear-gradient(
+    180deg,
+    rgba(2, 17, 27, 0.9) 0%,
+    rgba(6, 42, 62, 0.88) 46%,
+    rgba(8, 85, 119, 0.9) 64%,
+    rgba(44, 91, 112, 0.96) 83%,
+    var(--paper) 100%
+  );
 }
 
 .hero-grid {
@@ -1019,6 +1173,107 @@ main {
 .project-card:hover .cover-art,
 .project-card:focus-within .cover-art {
   transform: scale(1.03);
+}
+
+/* Setiap cover punya adegan mikro sendiri. Gerakan berulang hanya selama
+   pointer berada di thumbnail (atau kartu mendapat fokus keyboard). */
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-art {
+  transform: scale(1.045);
+}
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-art-dashboard .cover-dashboard-screen {
+  animation: dashboard-screen-hover 2.4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-kpi {
+  animation: dashboard-kpi-hover 1.35s ease-in-out infinite alternate;
+}
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-kpi:nth-of-type(2) { animation-delay: 90ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-kpi:nth-of-type(3) { animation-delay: 180ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-bars rect { animation: dashboard-bar-hover 820ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-bars rect:nth-child(2n) { animation-delay: 180ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-bars rect:nth-child(3n) { animation-delay: 320ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-order { animation: dashboard-order-hover 1.6s ease-in-out infinite; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-dashboard-order:nth-of-type(2n) { animation-delay: 220ms; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wallet-phone { animation: wallet-phone-hover 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wallet-send { animation: wallet-send-hover 1.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wallet-topup { animation: wallet-topup-hover 1.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wallet-balance { animation: wallet-balance-hover 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wallet-shadow { animation: wallet-shadow-hover 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-store-screen { animation: store-screen-hover 2.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-store-cupcake { animation: store-cupcake-hover 900ms ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-store-product { animation: store-product-hover 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-store-product:nth-of-type(2n) { animation-delay: 120ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-store-product:nth-of-type(3n) { animation-delay: 240ms; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-game-clouds { animation: game-cloud-hover 5s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-game-sun { animation: game-sun-hover 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-game-crops g { animation: game-crop-hover 750ms ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-game-crops g:nth-child(3n) { animation-delay: 130ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-game-tree { animation: game-tree-hover 1.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center bottom; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-segments { animation: wheel-spin-hover 2.8s cubic-bezier(.45,.05,.55,.95) infinite; transform-box: fill-box; transform-origin: center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-pointer { animation: wheel-pointer-hover 2.8s cubic-bezier(.45,.05,.55,.95) infinite; transform-box: view-box; transform-origin: 50% 15%; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-chip-one { animation: wheel-chip-one-hover 1.4s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-chip-two { animation: wheel-chip-two-hover 1.6s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-chip-three { animation: wheel-chip-three-hover 1.5s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-wheel-chip-four { animation: wheel-chip-four-hover 1.7s ease-in-out infinite alternate; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-balance-needle { animation: balance-needle-hover 1.8s cubic-bezier(.3,.7,.25,1) infinite alternate; transform-box: view-box; transform-origin: 50% 44.6%; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-balance-thumb-one { animation: balance-thumb-one-hover 1.5s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-balance-thumb-two { animation: balance-thumb-two-hover 1.7s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-balance-fill-one { animation: balance-fill-one-hover 1.5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-balance-fill-two { animation: balance-fill-two-hover 1.7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
+
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-cashier-order { animation: cashier-order-hover 1.5s ease-in-out infinite alternate; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-cashier-order:nth-of-type(2n) { animation-delay: 120ms; }
+:is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-cashier-receipt { animation: cashier-receipt-hover 2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+
+@keyframes dashboard-screen-hover { to { transform: translateY(-3px); } }
+@keyframes dashboard-kpi-hover { to { transform: translateY(-3px); } }
+@keyframes dashboard-bar-hover { to { transform: scaleY(1.12); } }
+@keyframes dashboard-order-hover { 50% { opacity: .68; } }
+@keyframes wallet-phone-hover { 50% { transform: translateY(-7px) rotate(-.6deg); } }
+@keyframes wallet-send-hover { to { transform: translate(-5px, -7px) rotate(-2deg); } }
+@keyframes wallet-topup-hover { to { transform: translate(5px, -8px) rotate(2deg); } }
+@keyframes wallet-balance-hover { to { transform: scale(1.035); } }
+@keyframes wallet-shadow-hover { 50% { transform: scaleX(.78); opacity: .1; } }
+@keyframes store-screen-hover { to { transform: translateY(-2px); } }
+@keyframes store-cupcake-hover { to { transform: translateY(-9px) rotate(4deg); } }
+@keyframes store-product-hover { to { transform: translateY(-6px); } }
+@keyframes game-cloud-hover { to { transform: translateX(18px); } }
+@keyframes game-sun-hover { to { transform: scale(1.08); } }
+@keyframes game-crop-hover { to { transform: translateY(-3px); } }
+@keyframes game-tree-hover { to { transform: rotate(1.5deg); } }
+@keyframes wheel-spin-hover { to { transform: rotate(360deg); } }
+@keyframes wheel-pointer-hover { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-18deg); } 37% { transform: rotate(12deg); } 55% { transform: rotate(-8deg); } 72% { transform: rotate(5deg); } }
+@keyframes wheel-chip-one-hover { to { transform: translate(-4px, -5px); } }
+@keyframes wheel-chip-two-hover { to { transform: translate(-4px, 4px); } }
+@keyframes wheel-chip-three-hover { to { transform: translate(4px, -5px); } }
+@keyframes wheel-chip-four-hover { to { transform: translate(4px, 5px); } }
+@keyframes balance-needle-hover { to { transform: rotate(16deg); } }
+@keyframes balance-thumb-one-hover { to { transform: translateX(12px); } }
+@keyframes balance-thumb-two-hover { to { transform: translateX(-10px); } }
+@keyframes balance-fill-one-hover { to { transform: scaleX(1.075); } }
+@keyframes balance-fill-two-hover { to { transform: scaleX(.91); } }
+@keyframes cashier-order-hover { to { transform: translateX(3px); } }
+@keyframes cashier-receipt-hover { to { transform: translateY(-5px) rotate(1deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover .cover-art,
+  .project-card:focus-within .cover-art,
+  .index-tile:hover .cover-art,
+  .index-tile:focus-visible .cover-art,
+  .detail-cover:hover .cover-art,
+  :is(.project-card:hover, .project-card:focus-within, .index-tile:hover, .index-tile:focus-visible, .detail-cover:hover) .cover-art * {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 .project-card:has(.project-link:focus-visible) {
@@ -1622,7 +1877,7 @@ main {
 .tools-progress-ticks span {
   width: 1px;
   height: 100%;
-  background: rgba(255, 255, 255, 0.72);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .tools-list {
@@ -1651,7 +1906,7 @@ main {
 }
 
 .tool-row.is-active {
-  background: rgba(255, 255, 255, 0.72);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .tool-row.is-active dt {
@@ -1861,7 +2116,7 @@ main {
    Jejak pembaruan GitHub
    -------------------------------------------------------------------------- */
 .github-section {
-  background: linear-gradient(180deg, #e7f3fa 0%, #eef7fc 100%);
+  background: linear-gradient(180deg, var(--paper-2) 0%, var(--sky-3) 100%);
 }
 
 .github-grid {
@@ -1891,11 +2146,11 @@ main {
 }
 
 .update-item {
-  border-top: 1px solid rgba(11, 36, 51, 0.12);
+  border-top: 1px solid var(--line);
 }
 
 .update-item:last-child {
-  border-bottom: 1px solid rgba(11, 36, 51, 0.12);
+  border-bottom: 1px solid var(--line);
 }
 
 .update-row {
@@ -1912,7 +2167,7 @@ main {
 }
 
 .update-row:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
 
 .update-date {
@@ -2134,8 +2389,8 @@ main {
 .page-head {
   padding-block: clamp(2.25rem, 5vw, 4.25rem) clamp(1.5rem, 3vw, 2.5rem);
   background:
-    radial-gradient(90% 80% at 90% 0%, #d9eff9 0%, rgba(217, 239, 249, 0) 58%),
-    linear-gradient(180deg, #ecf6fc 0%, var(--paper) 100%);
+    radial-gradient(90% 80% at 90% 0%, var(--sky-2) 0%, rgba(217, 239, 249, 0) 58%),
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
 }
 
 .page-head h1 {
