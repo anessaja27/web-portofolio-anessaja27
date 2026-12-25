@@ -461,13 +461,32 @@ main {
 .hero {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   padding-block: clamp(2.5rem, 5.5vw, 5.25rem) clamp(3rem, 6vw, 5.5rem);
   background:
     radial-gradient(110% 80% at 88% 0%, #d7eef9 0%, rgba(215, 238, 249, 0) 58%),
     linear-gradient(180deg, #eaf5fb 0%, var(--paper) 72%);
 }
 
+.hero-dive-wash {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 30, 45, 0.84) 0%,
+    rgba(6, 42, 62, 0.82) 46%,
+    rgba(8, 85, 119, 0.86) 64%,
+    rgba(199, 229, 244, 0.96) 83%,
+    var(--paper) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(2.25rem, 5vw, 5rem);
@@ -535,7 +554,21 @@ main {
 }
 
 .hero-boat {
-  animation: hero-bob 6.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: hero-bob 5.2s ease-in-out infinite;
+}
+
+.hero-boat-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-shadow 5.2s ease-in-out infinite;
+}
+
+.hero-pennant {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: hero-pennant-flutter 3.2s ease-in-out infinite;
 }
 
 .hero-clouds {
@@ -543,6 +576,8 @@ main {
 }
 
 .hero-birds {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: hero-birds-float 5.5s ease-in-out infinite;
 }
 
@@ -553,27 +588,50 @@ main {
 }
 
 .hero-wave {
-  animation: hero-swell 9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-swell 7.5s ease-in-out infinite alternate;
 }
 
 .hero-wave-back {
-  animation-duration: 14s;
+  animation-duration: 12.5s;
   animation-delay: -3s;
 }
 
 .hero-wave-mid {
-  animation-duration: 11s;
+  animation-duration: 9.5s;
   animation-delay: -6s;
 }
 
 .hero-wave-front {
-  animation-duration: 8.5s;
+  animation-duration: 7.5s;
   animation-delay: -1.5s;
 }
 
 .hero-wave-deep {
-  animation-duration: 6.5s;
+  animation-duration: 6.2s;
   animation-delay: -4s;
+}
+
+.hero-ripples path {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.3;
+  animation: hero-ripple-flow 4s ease-in-out infinite;
+}
+
+.hero-ripples path:nth-child(2n) {
+  animation-duration: 5.2s;
+  animation-delay: -2.4s;
+}
+
+.hero-ripples path:nth-child(3n) {
+  animation-duration: 3.4s;
+  animation-delay: -1.1s;
+}
+
+.hero-ripples path:nth-child(4n) {
+  animation-delay: -3.2s;
 }
 
 .hero-glints line {
@@ -601,8 +659,39 @@ main {
   100% {
     transform: translateY(0) rotate(0deg);
   }
-  50% {
-    transform: translateY(-7px) rotate(-1.1deg);
+  24% {
+    transform: translateY(-10px) rotate(-1.7deg);
+  }
+  52% {
+    transform: translateY(-14px) rotate(-2.2deg);
+  }
+  76% {
+    transform: translateY(-5px) rotate(0.8deg);
+  }
+}
+
+@keyframes hero-shadow {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleX(1);
+  }
+  52% {
+    opacity: 0.2;
+    transform: scaleX(0.86);
+  }
+}
+
+@keyframes hero-pennant-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  72% {
+    transform: rotate(2.5deg);
   }
 }
 
@@ -618,10 +707,10 @@ main {
 @keyframes hero-birds-float {
   0%,
   100% {
-    transform: translate(0, 0);
+    transform: translate(0, 0) rotate(0deg);
   }
   50% {
-    transform: translate(3px, -4px);
+    transform: translate(5px, -6px) rotate(-2deg);
   }
 }
 
@@ -639,10 +728,22 @@ main {
 
 @keyframes hero-swell {
   from {
-    transform: translate(-12px, 2px);
+    transform: translate(-22px, 3px) scaleY(1.04);
   }
   to {
-    transform: translate(12px, -2px);
+    transform: translate(22px, -3px) scaleY(0.97);
+  }
+}
+
+@keyframes hero-ripple-flow {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-8px);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translateX(14px);
   }
 }
 
@@ -664,12 +765,149 @@ main {
   }
 }
 
+@keyframes hero-dive-copy {
+  0%,
+  42% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  60% {
+    opacity: 0.2;
+    transform: translateY(-2.5rem);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3.5rem);
+  }
+}
+
+@keyframes hero-dive-art {
+  0% {
+    border-radius: 32px;
+    transform: translate(0, 0) scale(1);
+  }
+  45% {
+    border-radius: 28px;
+    transform: translate(0, 0) scale(1.08);
+  }
+  60% {
+    border-radius: 24px;
+    transform: translate(-2vw, 2vh) scale(1.35);
+  }
+  72% {
+    border-radius: 12px;
+    transform: translate(-10vw, 6vh) scale(2.6);
+  }
+  76% {
+    border-radius: 6px;
+    transform: translate(-18vw, 7.5vh) scale(3.2);
+  }
+  84%,
+  100% {
+    border-radius: 0;
+    transform: translate(-20vw, 8vh) scale(3.5);
+  }
+}
+
+@keyframes hero-dive-sea {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  40% {
+    transform: translateY(-1.25rem) scaleY(1.1);
+  }
+  100% {
+    transform: translateY(-5.5rem) scaleY(1.3);
+  }
+}
+
+@keyframes hero-dive-vessel {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    opacity: 0.96;
+    transform: translateY(-1.5rem) scale(0.96);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateY(-7.5rem) scale(0.78);
+  }
+}
+
+@keyframes hero-dive-water {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 981px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .hero-dive-scene {
+      height: 180svh;
+      view-timeline-name: --hero-dive;
+      view-timeline-axis: block;
+    }
+
+    .hero-dive-scene .hero {
+      position: sticky;
+      top: 72px;
+      height: calc(100svh - 72px);
+      min-height: 0;
+      padding-block: clamp(2.5rem, 5.5vw, 5.25rem);
+    }
+
+    .hero-dive-scene .hero-copy {
+      animation: hero-dive-copy 1s linear both;
+      animation-timeline: --hero-dive;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .hero-dive-scene .hero-art-card {
+      animation: hero-dive-art 1s linear both;
+      animation-timeline: --hero-dive;
+      animation-range: contain 0% contain 100%;
+      transform-origin: 55% 65%;
+    }
+
+    .hero-dive-scene .hero-sea-layers {
+      animation: hero-dive-sea 1s linear both;
+      animation-timeline: --hero-dive;
+      animation-range: contain 0% contain 100%;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hero-dive-scene .hero-vessel-dive {
+      animation: hero-dive-vessel 1s linear both;
+      animation-timeline: --hero-dive;
+      animation-range: contain 0% contain 100%;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hero-dive-scene .hero-dive-wash {
+      animation: hero-dive-water 1s ease-in-out both;
+      animation-timeline: --hero-dive;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-boat,
+  .hero-boat-shadow,
+  .hero-pennant,
   .hero-clouds,
   .hero-birds,
   .hero-sun-halo,
   .hero-wave,
+  .hero-ripples path,
   .hero-glints line,
   .hero-wake {
     animation: none;
@@ -1294,7 +1532,7 @@ main {
    -------------------------------------------------------------------------- */
 .tools-section {
   border-block: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .tools-grid {
@@ -1321,26 +1559,103 @@ main {
   color: var(--ink-2);
 }
 
+.tools-progress {
+  max-width: 24rem;
+  margin-top: clamp(2.5rem, 4vw, 3.25rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.tools-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink-3);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.tools-progress-count {
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tools-progress-current {
+  min-height: 1.3em;
+  margin-block: 0.55rem 1rem;
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tools-progress-track {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--paper-2);
+}
+
+.tools-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ocean);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 120ms linear;
+}
+
+.tools-progress-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.tools-progress-ticks span {
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.72);
+}
+
 .tools-list {
   margin: 0;
   border-bottom: 1px solid var(--line);
 }
 
 .tool-row {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
-  gap: 0.4rem 1.75rem;
-  padding-block: 1.25rem;
+  grid-template-columns: minmax(10rem, 0.82fr) minmax(0, 1.18fr);
+  gap: 0.55rem clamp(1.75rem, 3vw, 2.75rem);
+  padding-block: clamp(1.6rem, 2.2vw, 2.15rem);
   border-top: 1px solid var(--line);
+  transition: background-color 240ms ease;
 }
 
 .tool-row dt {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.42rem);
+  font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
+  transition: color 240ms ease;
+}
+
+.tool-row.is-active {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.tool-row.is-active dt {
+  color: var(--ocean);
 }
 
 .tool-row dd {
@@ -1348,8 +1663,9 @@ main {
 }
 
 .tool-row dd p {
-  font-size: 0.96rem;
-  line-height: 1.6;
+  max-width: 56ch;
+  font-size: 1rem;
+  line-height: 1.65;
   color: var(--ink-2);
 }
 

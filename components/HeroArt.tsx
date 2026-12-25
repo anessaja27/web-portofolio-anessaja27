@@ -72,7 +72,7 @@ export function HeroArt() {
       </g>
 
       {/* Sea */}
-      <g>
+      <g className="hero-sea-layers">
         <path
           className="hero-wave hero-wave-back"
           d="M-20 362 C 86 330, 168 394, 260 362 S 434 330, 580 366 V640 H-20 Z"
@@ -93,6 +93,26 @@ export function HeroArt() {
           d="M-20 534 C 116 502, 232 556, 344 526 S 494 502, 580 532 V640 H-20 Z"
           fill="#052f47"
         />
+      </g>
+
+      {/* Moving surface ripples */}
+      <g
+        className="hero-ripples"
+        fill="none"
+        stroke="#c5e8f6"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      >
+        <path d="M34 386h28" />
+        <path d="M84 397h16" />
+        <path d="M438 387h36" />
+        <path d="M466 416h22" />
+        <path d="M28 451h34" />
+        <path d="M420 456h20" />
+        <path d="M82 501h25" />
+        <path d="M450 510h30" />
+        <path d="M45 552h38" />
+        <path d="M374 548h27" />
       </g>
 
       {/* Sun reflection */}
@@ -120,32 +140,46 @@ export function HeroArt() {
         opacity="0.75"
       />
 
-      {/* Paper boat */}
-      <g className="hero-boat">
-        <ellipse cx="270" cy="478" rx="94" ry="12" fill="#04344c" opacity="0.28" />
-
-        {/* Sails */}
-        <path d="M270 320 L270 438 L206 438 Z" fill="#ffffff" />
-        <path d="M270 338 L270 438 L238 438 Z" fill="#dcebf3" />
-        <path d="M280 352 L280 438 L332 438 Z" fill="#f7fbfd" />
-        <path d="M280 374 L280 438 L306 438 Z" fill="#d2e5ef" />
-
-        {/* Pennant */}
-        <path d="M270 322 L270 296 L298 304 Z" fill="#f0ad55" />
-
-        {/* Hull */}
-        <path
-          d="M166 438 L374 438 L326 486 Q270 498 214 486 Z"
-          fill="url(#hero-boat)"
+      {/* Boat and shadow descend together during the dive */}
+      <g className="hero-vessel-dive">
+        <ellipse
+          className="hero-boat-shadow"
+          cx="270"
+          cy="478"
+          rx="94"
+          ry="12"
+          fill="#04344c"
         />
-        <path d="M166 438 L270 438 L248 488 Q230 486 214 486 Z" fill="#eef6fa" />
-        <path
-          d="M270 438 L270 492"
-          stroke="#b9d4e2"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path d="M290 438 L374 438 L352 466 Z" fill="#e8f2f8" />
+
+        {/* Paper boat */}
+        <g className="hero-boat">
+          {/* Sails */}
+          <path d="M270 320 L270 438 L206 438 Z" fill="#ffffff" />
+          <path d="M270 338 L270 438 L238 438 Z" fill="#dcebf3" />
+          <path d="M280 352 L280 438 L332 438 Z" fill="#f7fbfd" />
+          <path d="M280 374 L280 438 L306 438 Z" fill="#d2e5ef" />
+
+          {/* Pennant */}
+          <path
+            className="hero-pennant"
+            d="M270 322 L270 296 L298 304 Z"
+            fill="#f0ad55"
+          />
+
+          {/* Hull */}
+          <path
+            d="M166 438 L374 438 L326 486 Q270 498 214 486 Z"
+            fill="url(#hero-boat)"
+          />
+          <path d="M166 438 L270 438 L248 488 Q230 486 214 486 Z" fill="#eef6fa" />
+          <path
+            d="M270 438 L270 492"
+            stroke="#b9d4e2"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path d="M290 438 L374 438 L352 466 Z" fill="#e8f2f8" />
+        </g>
       </g>
     </svg>
   );

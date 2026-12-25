@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroArt } from "@/components/HeroArt";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectCover } from "@/components/ProjectCover";
+import { ToolsScrollProgress } from "@/components/ToolsScrollProgress";
 import { getRepoInfos } from "@/lib/github";
 import { formatDate } from "@/lib/format";
 import {
@@ -113,37 +114,40 @@ export default async function HomePage() {
   return (
     <>
       {/* 1 — Pembuka */}
-      <section id="pembuka" className="hero" aria-labelledby="hero-title">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <h1 id="hero-title">
-              <span className="hero-name-line">Andrasena</span>
-              <span className="hero-name-line">Nugraha.</span>
-            </h1>
-            <p className="hero-lede">
-              Mahasiswa D4 Manajemen Informatika yang hobi membangun aplikasi{" "}
-              <strong>Mobile</strong>,{" "}
-              <strong>Web</strong>, dan{" "}
-              <strong>UI / UX Design </strong>. Dari konsep hingga jadi.
-            </p>
+      <div className="hero-dive-scene">
+        <section id="pembuka" className="hero" aria-labelledby="hero-title">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <h1 id="hero-title">
+                <span className="hero-name-line">Andrasena</span>
+                <span className="hero-name-line">Nugraha.</span>
+              </h1>
+              <p className="hero-lede">
+                Mahasiswa D4 Manajemen Informatika yang hobi membangun aplikasi{" "}
+                <strong>Mobile</strong>,{" "}
+                <strong>Web</strong>, dan{" "}
+                <strong>UI / UX Design </strong>. Dari konsep hingga jadi.
+              </p>
 
-            <div className="hero-actions">
-              <Link href="/#karya" className="btn btn-primary">
-                Lihat karya pilihan
-              </Link>
-              <Link href="/projects" className="text-link">
-                Jelajahi semua proyek
-              </Link>
+              <div className="hero-actions">
+                <Link href="/#karya" className="btn btn-primary">
+                  Lihat karya pilihan
+                </Link>
+                <Link href="/projects" className="text-link">
+                  Jelajahi semua proyek
+                </Link>
+              </div>
+            </div>
+
+            <div className="hero-art">
+              <div className="hero-art-card">
+                <HeroArt />
+              </div>
             </div>
           </div>
-
-          <div className="hero-art">
-            <div className="hero-art-card">
-              <HeroArt />
-            </div>
-          </div>
-        </div>
-      </section>
+          <div className="hero-dive-wash" aria-hidden="true" />
+        </section>
+      </div>
 
       {/* 2 — Karya pilihan */}
       <section
@@ -286,9 +290,13 @@ export default async function HomePage() {
               Tidak ada daftar teknologi yang saya tempel tanpa alasan. Setiap
               baris di sini benar-benar dipakai di salah satu proyek di atas.
             </p>
+            <ToolsScrollProgress
+              listId="alat-list"
+              steps={TOOLS.map((tool) => tool.name)}
+            />
           </div>
 
-          <dl className="tools-list">
+          <dl id="alat-list" className="tools-list">
             {TOOLS.map((tool) => (
               <div key={tool.name} className="tool-row">
                 <dt>{tool.name}</dt>
