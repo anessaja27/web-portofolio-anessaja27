@@ -120,7 +120,7 @@ export default async function HomePage() {
             <div className="hero-copy">
               <h1 id="hero-title">
                 <span className="hero-name-line">Andrasena</span>
-                <span className="hero-name-line">Nugraha.</span>
+                <span className="hero-name-line">Nugraha<span className="hero-name-line-dot">.</span></span>
               </h1>
               <p className="hero-lede">
                 Mahasiswa D4 Manajemen Informatika yang hobi membangun aplikasi{" "}

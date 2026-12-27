@@ -722,6 +722,10 @@ main {
   display: block;
 }
 
+.hero-name-line-dot {
+  color: var(--sun)
+}
+
 .hero-lede {
   max-width: 47ch;
   margin-bottom: clamp(1.6rem, 3vw, 2.15rem);
