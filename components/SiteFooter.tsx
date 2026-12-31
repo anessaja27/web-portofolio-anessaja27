@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="container footer-inner">
         <div className="footer-brand">
           <p className="footer-name">
-            Andrasena Nugraha<span className="brand-dot" aria-hidden="true" />
+            anessaja27<span className="hero-name-line-dot">.</span>
           </p>
           <p className="footer-note">
             Portofolio pribadi. Data proyek diambil dari repositori GitHub

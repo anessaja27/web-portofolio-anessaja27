@@ -99,8 +99,7 @@ export function SiteHeader() {
           aria-label="Andrasena Nugraha — beranda"
           onClick={() => setOpen(false)}
         >
-          anessaja27
-          <span className="brand-dot" aria-hidden="true" />
+          anessaja27<span className="hero-name-line-dot">.</span>
         </Link>
 
         <nav className="desktop-nav" aria-label="Navigasi utama">

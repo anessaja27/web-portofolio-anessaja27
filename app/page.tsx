@@ -326,10 +326,10 @@ export default async function HomePage() {
           <div className="about-copy">
             <h2 id="tentang-title">Di balik layar dan di depan kamera.</h2>
             <p>
-              Saya Andrasena Nugraha, lulusan SMAN 2 Probolinggo yang sekarang
-              menempuh studi Manajemen Informatika di Universitas Negeri
+              Saya Andrasena Nugraha, lulusan SMAN 2 Kota Probolinggo yang sekarang
+              menempuh studi D4 Manajemen Informatika di Universitas Negeri
               Surabaya. Di kampus dan di luar kelas, saya tertarik pada
-              pengembangan aplikasi mobile dan UI/UX — mulai dari merancang
+              pengembangan aplikasi mobile dan UI/UX mulai dari merancang
               tampilan sampai membangun aplikasinya.
             </p>
             <p>

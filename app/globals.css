@@ -497,7 +497,6 @@ main {
 .brand {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.38rem;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.1rem, 1.15rem + 0.9vw, 1.38rem);
   font-weight: 650;
@@ -2442,7 +2441,6 @@ main {
 .footer-name {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.38rem;
   font-family: var(--font-display), sans-serif;
   font-size: 1.12rem;
   font-weight: 600;
